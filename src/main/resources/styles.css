@@ -1,0 +1,206 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Conway's Game of Life — Stylesheet
+   Tema: Dark sci-fi / terminal
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Variables globales ──────────────────────────────────────────────────── */
+.root {
+    -fx-base:           #0d0d1a;
+    -fx-background:     #0d0d1a;
+    -color-bg:          #0d0d1a;
+    -color-panel:       #111122;
+    -color-border:      #2a2a4a;
+    -color-accent:      #4af0a0;
+    -color-accent2:     #a060ff;
+    -color-text:        #c8d8f0;
+    -color-text-dim:    #7080a0;
+    -color-btn:         #1e1e38;
+    -color-btn-hover:   #2a2a4e;
+    -color-btn-active:  #3a3a60;
+}
+
+/* ── Layout raíz ─────────────────────────────────────────────────────────── */
+.main-view {
+    -fx-background-color: -color-bg;
+}
+
+/* ── Panel de controles ──────────────────────────────────────────────────── */
+.control-panel {
+    -fx-background-color: -color-panel;
+    -fx-border-color: -color-border;
+    -fx-border-width: 0 1 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 12, 0, 4, 0);
+}
+
+/* ── Títulos de sección ───────────────────────────────────────────────────── */
+.section-title {
+    -fx-text-fill: -color-accent;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1.5px;
+    -fx-padding: 4 0 2 0;
+}
+
+/* ── Labels de estadísticas ───────────────────────────────────────────────── */
+.stat-label {
+    -fx-text-fill: -color-text-dim;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+}
+
+.stat-value {
+    -fx-text-fill: -color-text;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.stat-hint {
+    -fx-text-fill: -color-accent;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 10px;
+}
+
+/* ── Botones icono ───────────────────────────────────────────────────────── */
+.icon-btn {
+    -fx-background-color: -color-btn;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-size: 14px;
+    -fx-padding: 6 4;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 4, 0, 0, 2);
+}
+
+.icon-btn:hover {
+    -fx-background-color: -color-btn-hover;
+    -fx-border-color: -color-accent;
+    -fx-effect: dropshadow(gaussian, rgba(74,240,160,0.25), 8, 0, 0, 0);
+}
+
+.icon-btn:pressed {
+    -fx-background-color: -color-btn-active;
+    -fx-scale-x: 0.96;
+    -fx-scale-y: 0.96;
+}
+
+/* ── Botones anchos ──────────────────────────────────────────────────────── */
+.wide-btn {
+    -fx-background-color: -color-btn;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+    -fx-padding: 8 10;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+
+.wide-btn:hover {
+    -fx-background-color: -color-btn-hover;
+    -fx-border-color: -color-accent2;
+}
+
+.wide-btn:pressed {
+    -fx-background-color: -color-btn-active;
+}
+
+/* ── Toggle buttons ──────────────────────────────────────────────────────── */
+.toggle-btn {
+    -fx-background-color: -color-btn;
+    -fx-text-fill: -color-text-dim;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+    -fx-padding: 7 10;
+    -fx-cursor: hand;
+    -fx-max-width: infinity;
+    -fx-alignment: center-left;
+}
+
+.toggle-btn:selected {
+    -fx-background-color: derive(-color-accent2, -40%);
+    -fx-text-fill: -color-accent;
+    -fx-border-color: -color-accent;
+    -fx-effect: dropshadow(gaussian, rgba(160,96,255,0.35), 8, 0, 0, 0);
+}
+
+.toggle-btn:hover {
+    -fx-background-color: -color-btn-hover;
+}
+
+/* ── ComboBox ────────────────────────────────────────────────────────────── */
+.combo-box {
+    -fx-background-color: -color-btn;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -color-text;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #1a1a2e;
+    -fx-border-color: -color-border;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: -color-btn-hover;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: derive(-color-accent2, -50%);
+    -fx-text-fill: -color-accent;
+}
+
+/* ── Slider ──────────────────────────────────────────────────────────────── */
+.slider .track {
+    -fx-background-color: -color-border;
+}
+
+.slider .thumb {
+    -fx-background-color: -color-accent;
+    -fx-effect: dropshadow(gaussian, rgba(74,240,160,0.6), 8, 0, 0, 0);
+}
+
+.slider:focused .thumb {
+    -fx-border-color: -color-accent;
+}
+
+/* ── Separator ───────────────────────────────────────────────────────────── */
+.separator .line {
+    -fx-border-color: -color-border;
+}
+
+/* ── Labels globales ─────────────────────────────────────────────────────── */
+.label {
+    -fx-text-fill: -color-text;
+    -fx-font-family: "Monospace";
+    -fx-font-size: 11px;
+}
+
+/* ── Scrollbar (simplificado) ────────────────────────────────────────────── */
+.scroll-bar {
+    -fx-background-color: -color-bg;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -color-border;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -color-text-dim;
+}
